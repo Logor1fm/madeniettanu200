@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="kk" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мәдениеттану — Интерактивті Куиз Тест (201 сұрақ)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .glass-card {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        @keyframes pulse-fast {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        .animate-combo {
+            animation: pulse-fast 0.8s infinite;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+    <!-- Toast хабарламалар контейнері -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Жоғарғы Навигация Панелі -->
+    <header class="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 glass-card border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Логотип -->
+            <div onclick="goHome()" class="flex items-center gap-2.5 cursor-pointer group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform">
+                    <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg leading-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
+                        Мәдениеттану
+                    </h1>
+                    <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">201 сұрақ • Интерактивті Куиз</p>
+                </div>
+            </div>
+
+            <!-- Оң жақ батырмалар: Кодты көшіру, Жүктеу, Дыбыс, Тақырып -->
+            <div class="flex items-center gap-2 flex-wrap">
+                <button onclick="copySourceCode()" class="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/70 dark:text-indigo-300 dark:hover:bg-indigo-900/70 border border-indigo-200/70 dark:border-indigo-800/70 transition active:scale-95" title="Толық HTML кодты көшіру">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">HTML Кодты көшіру</span>
+                    <span class="sm:hidden">Копия</span>
+                </button>
+
+                <button onclick="downloadSourceCode()" class="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/70 dark:text-emerald-300 dark:hover:bg-emerald-900/70 border border-emerald-200/70 dark:border-emerald-800/70 transition active:scale-95" title=".html файл ретінде жүктеу">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">.html жүктеу</span>
+                </button>
+
+                <button id="sound-toggle-btn" onclick="toggleSound()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition active:scale-95" title="Дыбысты қосу/өшіру">
+                    <i id="sound-icon" data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+
+                <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition active:scale-95" title="Түнгі / Күндізгі режим">
+                    <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Негізгі Контент Аймағы -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+        <!-- 1. БАСТЫ ЭКРАН (ДАШБОРД) -->
+        <section id="view-dashboard" class="space-y-6">
+            <!-- Жалпы статистика және режим таңдау панелі -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-sm border border-slate-200/80 dark:border-slate-800">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Емтиханға дайындық платформасы
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Біліміңді сынап, 100% нәтижеге жет!</h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
+                            Барлық 201 сұрақ 40 сұрақтан 5 бөлімге бөлінген. Әр тестте жауап нұсқалары кездейсоқ ретпен араластырылады.
+                        </p>
+                    </div>
+
+                    <!-- Режим таңдау (Жаттығу / Емтихан) -->
+                    <div class="bg-slate-100 dark:bg-slate-800/80 p-1.5 rounded-2xl flex items-center gap-1 self-start lg:self-center shrink-0">
+                        <button id="mode-practice-btn" onclick="setQuizMode('practice')" class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm">
+                            <i data-lucide="zap" class="w-4 h-4"></i> Жаттығу
+                        </button>
+                        <button id="mode-exam-btn" onclick="setQuizMode('exam')" class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                            <i data-lucide="timer" class="w-4 h-4"></i> Емтихан (30 мин)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Жалпы көрсеткіштер (4 карточка) -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+                    <div class="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-200/50 dark:border-slate-700/50">
+                        <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-xs font-medium mb-1">
+                            <i data-lucide="layers" class="w-4 h-4 text-indigo-500"></i> Барлық сұрақтар
+                        </div>
+                        <div class="text-2xl font-extrabold">201</div>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-200/50 dark:border-slate-700/50">
+                        <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-xs font-medium mb-1">
+                            <i data-lucide="trophy" class="w-4 h-4 text-amber-500"></i> Жалпы прогресс
+                        </div>
+                        <div id="stat-overall-progress" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">0%</div>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-200/50 dark:border-slate-700/50">
+                        <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-xs font-medium mb-1">
+                            <i data-lucide="star" class="w-4 h-4 text-yellow-500"></i> Таңдаулылар
+                        </div>
+                        <div id="stat-bookmarks-count" class="text-2xl font-extrabold">0</div>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-200/50 dark:border-slate-700/50">
+                        <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-xs font-medium mb-1">
+                            <i data-lucide="alert-circle" class="w-4 h-4 text-rose-500"></i> Қателер саны
+                        </div>
+                        <div id="stat-mistakes-count" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 БӨЛІМ (40 СҰРАҚТАН) -->
+            <div>
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold flex items-center gap-2">
+                        <i data-lucide="book-open" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+                        Негізгі бөлімдер (40 сұрақтан)
+                    </h3>
+                    <button onclick="resetProgressConfirm()" class="text-xs font-medium text-slate-400 hover:text-rose-500 transition flex items-center gap-1">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Статистиканы нөлдеу
+                    </button>
+                </div>
+
+                <div id="blocks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- JS арқылы 5 блок генерацияланады -->
+                </div>
+            </div>
+
+            <!-- АРНАЙЫ РЕЖИМДЕР ЖӘНЕ ҚҰРАЛДАР -->
+            <div>
+                <h3 class="text-lg font-bold flex items-center gap-2 mb-4">
+                    <i data-lucide="compass" class="w-5 h-5 text-purple-600 dark:text-purple-400"></i>
+                    Арнайы режимдер мен құралдар
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Кездейсоқ 40 сұрақ -->
+                    <div onclick="startSpecialQuiz('random40')" class="group cursor-pointer bg-gradient-to-br from-indigo-600 to-purple-700 text-white rounded-3xl p-5 shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/40 hover:-translate-y-1 transition-all">
+                        <div class="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="shuffle" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-bold text-lg mb-1">Кездейсоқ 40 сұрақ</h4>
+                        <p class="text-xs text-indigo-100 leading-relaxed mb-4">Барлық 201 сұрақтың ішінен кездейсоқ таңдалған нағыз сынақ тесті.</p>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold bg-white/20 px-3 py-1.5 rounded-xl">
+                            Бастау <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+
+                    <!-- Қатемен жұмыс -->
+                    <div onclick="startSpecialQuiz('mistakes')" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 hover:border-rose-400 dark:hover:border-rose-500 hover:-translate-y-1 transition-all shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-rose-100 dark:bg-rose-950/80 text-rose-600 dark:text-rose-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i data-lucide="refresh-cw" class="w-6 h-6"></i>
+                            </div>
+                            <span id="badge-mistakes" class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">0 сұрақ</span>
+                        </div>
+                        <h4 class="font-bold text-lg mb-1">Қатемен жұмыс</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">Бұрын қателескен сұрақтарды қайта тапсырып, қателерді жойыңыз.</p>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold text-rose-600 dark:text-rose-400">
+                            Қайталау <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+
+                    <!-- Таңдаулылар -->
+                    <div onclick="startSpecialQuiz('bookmarks')" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-500 hover:-translate-y-1 transition-all shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-amber-100 dark:bg-amber-950/80 text-amber-600 dark:text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i data-lucide="star" class="w-6 h-6"></i>
+                            </div>
+                            <span id="badge-bookmarks" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">0 сұрақ</span>
+                        </div>
+                        <h4 class="font-bold text-lg mb-1">Таңдаулы сұрақтар</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">Өзіңіз жұлдызшамен сақтап қойған маңызды сұрақтар жинағы.</p>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold text-amber-600 dark:text-amber-400">
+                            Тест тапсыру <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+
+                    <!-- Шпаргалка / Анықтамалық -->
+                    <div onclick="openReferenceView()" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 hover:border-teal-400 dark:hover:border-teal-500 hover:-translate-y-1 transition-all shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-teal-100 dark:bg-teal-950/80 text-teal-600 dark:text-teal-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i data-lucide="search" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300">201 база</span>
+                        </div>
+                        <h4 class="font-bold text-lg mb-1">Шпаргалка / Іздеу</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">Барлық сұрақтар мен дұрыс жауаптарды жылдам іздеп оқу.</p>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold text-teal-600 dark:text-teal-400">
+                            Ашу <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ТЕСТ ӨТУ ЭКРАНЫ (QUIZ VIEW) -->
+        <section id="view-quiz" class="hidden max-w-3xl mx-auto space-y-5">
+            <!-- Жоғарғы басқару панелі -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <button onclick="confirmExitQuiz()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Шығу
+                </button>
+
+                <div class="flex items-center gap-3">
+                    <!-- Комбо / Streak -->
+                    <div id="streak-badge" class="hidden items-center gap-1 px-3 py-1.5 rounded-xl bg-orange-100 dark:bg-orange-950/80 text-orange-600 dark:text-orange-400 text-xs font-extrabold animate-combo">
+                        <span>🔥</span> <span id="streak-count">2</span>x Комбо!
+                    </div>
+
+                    <!-- Таймер (Емтихан режимінде) -->
+                    <div id="timer-badge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold font-mono">
+                        <i data-lucide="clock" class="w-4 h-4"></i> <span id="timer-display">30:00</span>
+                    </div>
+
+                    <!-- 50/50 Көмек батырмасы -->
+                    <button id="btn-5050" onclick="useFiftyFifty()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 dark:bg-purple-950/80 dark:hover:bg-purple-900 text-purple-700 dark:text-purple-300 text-xs font-bold transition disabled:opacity-40 disabled:cursor-not-allowed" title="2 қате нұсқаны алып тастау">
+                        <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> 50/50 (<span id="count-5050">3</span>)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Прогресс жолағы және сұрақ нөмірі -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    <span id="quiz-title-label">1-бөлім (1–40)</span>
+                    <span>Сұрақ: <strong id="quiz-progress-text" class="text-slate-800 dark:text-white">1 / 40</strong></span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full transition-all duration-300" style="width: 2.5%"></div>
+                </div>
+            </div>
+
+            <!-- Сұрақ карточкасы -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                <div class="flex items-start justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <span id="question-original-id" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                            Базадағы №1
+                        </span>
+                        <h3 id="question-text" class="text-lg sm:text-xl font-bold leading-snug">
+                            Сұрақ мәтіні осында шығады...
+                        </h3>
+                    </div>
+
+                    <!-- Таңдаулыларға қосу батырмасы -->
+                    <button id="bookmark-btn" onclick="toggleCurrentBookmark()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-amber-100 dark:bg-slate-800 dark:hover:bg-amber-950/60 text-slate-400 transition shrink-0" title="Таңдаулыларға қосу">
+                        <i id="bookmark-icon" data-lucide="star" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Жауап нұсқалары -->
+                <div id="options-container" class="space-y-3">
+                    <!-- JS арқылы нұсқалар салынады -->
+                </div>
+
+                <!-- Төменгі навигация -->
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                    <button id="prev-q-btn" onclick="prevQuestion()" class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition disabled:opacity-40">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i> Алдыңғы
+                    </button>
+
+                    <button id="finish-early-btn" onclick="finishQuiz()" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition">
+                        Тестті аяқтау
+                    </button>
+
+                    <button id="next-q-btn" onclick="nextQuestion()" class="flex items-center gap-1.5 px-6 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-500/25 transition active:scale-95">
+                        <span id="next-q-text">Келесі</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Сұрақтар картасы (жылдам өту) -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+                <p class="text-xs font-semibold text-slate-400 mb-2.5">Сұрақтар навигаторы:</p>
+                <div id="question-dots" class="flex flex-wrap gap-1.5">
+                    <!-- JS арқылы нөмірлер шығады -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. НӘТИЖЕ ЭКРАНЫ (RESULTS VIEW) -->
+        <section id="view-results" class="hidden max-w-4xl mx-auto space-y-6">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm text-center space-y-6">
+                <div id="result-badge-icon" class="w-20 h-20 mx-auto rounded-3xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-4xl shadow-inner">
+                    🏆
+                </div>
+
+                <div class="space-y-1">
+                    <h2 id="result-title" class="text-2xl sm:text-3xl font-extrabold">Тест аяқталды!</h2>
+                    <p id="result-subtitle" class="text-sm text-slate-500 dark:text-slate-400">Сіздің нәтижеңіз төменде көрсетілген</p>
+                </div>
+
+                <!-- Негізгі 4 көрсеткіш -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto">
+                    <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl">
+                        <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Ұпай</div>
+                        <div id="res-score" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">35 / 40</div>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl">
+                        <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Пайыз</div>
+                        <div id="res-percent" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">88%</div>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl">
+                        <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Баға</div>
+                        <div id="res-grade" class="text-2xl font-extrabold text-amber-500 mt-1">B+</div>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl">
+                        <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Уақыт</div>
+                        <div id="res-time" class="text-2xl font-extrabold mt-1">04:12</div>
+                    </div>
+                </div>
+
+                <!-- Әрекет батырмалары -->
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button onclick="goHome()" class="flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+                        <i data-lucide="home" class="w-4 h-4"></i> Басты бетке
+                    </button>
+                    <button onclick="retryCurrentQuiz()" class="flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-500/25 transition">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Қайта тапсыру
+                    </button>
+                    <button id="res-mistakes-btn" onclick="startSpecialQuiz('mistakes')" class="hidden flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-md shadow-rose-500/25 transition">
+                        <i data-lucide="alert-circle" class="w-4 h-4"></i> Қатемен жұмыс
+                    </button>
+                </div>
+            </div>
+
+            <!-- Жауаптарды толық талдау -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-lg font-bold">Сұрақтарға толық шолу</h3>
+                    <div class="flex gap-2">
+                        <button onclick="filterReview('all')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800">Барлығы</button>
+                        <button onclick="filterReview('wrong')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">Тек қателер</button>
+                    </div>
+                </div>
+                <div id="review-list" class="space-y-3">
+                    <!-- JS арқылы шолу тізімі шығады -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ШПАРГАЛКА / АНЫҚТАМАЛЫҚ ЭКРАНЫ -->
+        <section id="view-reference" class="hidden space-y-5">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <button onclick="goHome()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+                            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                        </button>
+                        <div>
+                            <h2 class="text-xl font-extrabold">Шпаргалка — Барлық 201 сұрақ</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Сұрақ немесе жауап сөзі бойынша лезде іздеңіз</p>
+                        </div>
+                    </div>
+
+                    <!-- Бөлім бойынша сүзгі -->
+                    <select id="ref-block-filter" onchange="renderReferenceList()" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border-none outline-none">
+                        <option value="all">Барлық бөлімдер (1–201)</option>
+                        <option value="1">1-бөлім (1–40)</option>
+                        <option value="2">2-бөлім (41–80)</option>
+                        <option value="3">3-бөлім (81–120)</option>
+                        <option value="4">4-бөлім (121–160)</option>
+                        <option value="5">5-бөлім (161–201)</option>
+                    </select>
+                </div>
+
+                <!-- Іздеу өрісі -->
+                <div class="relative">
+                    <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="ref-search-input" oninput="renderReferenceList()" placeholder="Мысалы: Әл-Фараби, Алтын Адам, Ренессанс, Барокко..." class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm font-medium outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                </div>
+            </div>
+
+            <div id="reference-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <!-- JS арқылы сұрақтар тізімі шығады -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Арнайы Модальды терезе (Alert/Confirm орнына) -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 transform transition-all">
+            <div class="flex items-center gap-3">
+                <div id="modal-icon-box" class="w-11 h-11 rounded-2xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="help-circle" class="w-6 h-6"></i>
+                </div>
+                <h3 id="modal-title" class="text-lg font-bold">Растау</h3>
+            </div>
+            <p id="modal-message" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Хабарлама мәтіні
+            </p>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button id="modal-cancel-btn" onclick="closeModal()" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+                    Болдырмау
+                </button>
+                <button id="modal-confirm-btn" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition">
+                    Иә, растаймын
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="border-t border-slate-200/70 dark:border-slate-800/70 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
+        Мәдениеттану пәні бойынша толық 201 тест сұрағы • Барлық құқықтар сақталған
+    </footer>
+
+    <!-- JAVASCRIPT ЛОГИКАСЫ -->
+    <script>
+        // ==========================================
+        // 1. БАРЛЫҚ 201 СҰРАҚ БАЗАСЫ (1-ші нұсқа — дұрыс жауап)
+        // ==========================================
+        const RAW_QUESTIONS = [
+            // 1-БӨЛІМ (1-40)
+            { id: 1, q: "Культура сөзінің мағынасы:", opts: ["Жерді күту, өңдеу", "Жерді күту, тазалау", "Жерді қазу , өңдеу", "Жерді күту, қазу", "Жерді айналу, жүру"] },
+            { id: 2, q: "Мәдениет сөзі қай тілден алынған:", opts: ["Араб", "Латын", "Орыс", "Грек", "Парсы"] },
+            { id: 3, q: "«Ресей және Еуропа» атты еңбектің авторы:", opts: ["Н.Я.Данилевский", "Э. Дюркгейм", "М. Вебер", "Т. Парсонс", "П. Бергер"] },
+            { id: 4, q: "Гуманизм сөзінің мағынасы:", opts: ["Адамгершілік", "Әлеуметтік", "Орта деңгей", "Мезодеңгей", "Микродеңгей"] },
+            { id: 5, q: "Нақты қоғамдағы мәдениет үрдісін зерттейтін ғылым:", opts: ["Мәдениет социологиясы", "Эмпирикалық теория", "Идеальды жобаны", "Объектінің қасиеттерін", "Бөлшектердің бөлінуін"] },
+            { id: 6, q: "Адам өміріндегі санасыздықтың орнын зерттейтін бағыт:", opts: ["Психоанализ", "Герменевтика", "Структурализм", "Феноменология", "Құрылымдық"] },
+            { id: 7, q: "Формациялық концепцияның авторы:", opts: ["К.Маркс", "Т.Парсонс", "М.Вебер", "Г.Спенсер", "П.Сорокин"] },
+            { id: 8, q: "Халықтың саны, құрамы, орналасуы, өзгеруі туралы ғылым:", opts: ["Демография", "Антропология", "Политология", "Археология", "Психология"] },
+            { id: 9, q: "Ренессанс қай тілден шыққан:", opts: ["Латын", "Ресей", "Қытай", "Азия", "Америка"] },
+            { id: 10, q: "“Қайырымды қаланың тұрғындарының көзқарастары туралы трактаттың” авторы кім:", opts: ["Әл-Фараби", "М. Вебер", "Г. Зиммель", "О. Конт", "Э.Дюркгейм"] },
+            { id: 11, q: "«Артефакт» дегеніміз не:", opts: ["Адам қолымен жасалған бұйымдар", "Идеалды тип мағынасын түсіну", "Мобильділікті салыстыру", "Ғаламшарды аралау", "Әлеуметтік динамика орнату"] },
+            { id: 12, q: "«Культура» сөзін адамның рухани әлемін бейнелеу мағынасында тұңғыш қолданған:", opts: ["Т.Цицерон", "П. Бергер", "Д. Мид", "Б. Скиннер", "Н. Луман"] },
+            { id: 13, q: "Психоанализ концепциясының негізін салушы:", opts: ["З. Фрейд", "Э. Фромм", "К. Юнг", "Адлер", "К. Хорни"] },
+            { id: 14, q: "«Еуропаның құрдымға кетуі» кітабын жазған кім:", opts: ["О. Шпенглер", "Э.Гидденс", "Г.Спесер", "Т.Парсонс", "М.Вебер"] },
+            { id: 15, q: "Өркениет сөзінің аудармасы:", opts: ["Қалалық", "Мәдениет", "Этникалық", "Басымдылық", "Маргиналдар"] },
+            { id: 16, q: "Еуропа мен АҚШ мәдениеті қай мәдениетке жатады:", opts: ["Техногендік мәдениетке", "Органикалық мәдениетке", "Механикалық мәдениетке", "Социалдық мәдениетке", "Социальді емес мәдениетке"] },
+            { id: 17, q: "Өркениет орталығы:", opts: ["Қала", "Ауыл", "Аудан", "Қоғам", "Жұрт"] },
+            { id: 18, q: "Әлемді көркемдік түрде меңгеруді не дейді:", opts: ["Өнер", "Мәдениет", "Іс қимыл", "Мінез-құлық", "Топ"] },
+            { id: 19, q: "Кішкентай би дегеніміз:", opts: ["Балет", "Кәсіп", "Өнер", "Сурет", "Жасы"] },
+            { id: 20, q: "“Ұйқыдағы ару”, «Аққу көлі», «Шерткіш» және т.б балеттің авторы:", opts: ["П.Чайковский", "Э. Дюркгейм", "Г. Спенсер", "Л.Минкус", "И.Гете"] },
+            { id: 21, q: "“Архитектура-бұл бір орнында тұрып қалған музыка” дегенді айтқан:", opts: ["И.Гете", "Гайдай", "Данте", "О. Конт", "К. Маркс"] },
+            { id: 22, q: "Құндылықтар туралы ілім:", opts: ["Аксиология", "Интеракция", "Дезорганизация", "Дискуссия", "Консенсус"] },
+            { id: 23, q: "Француз халық әні:", opts: ["Шансон", "Шапито", "Дәстүрлі", "Орган", "Рояль"] },
+            { id: 24, q: "Мәдениет адамды бұзады деген кім:", opts: ["Руссо", "Вебер", "Парсонс", "Мертон", "Бурдье"] },
+            { id: 25, q: "Әлемдегі үлкен сурет галереясының бірі:", opts: ["Эрмитаж", "Шлягер", "Офорт", "Эмоция", "Театр"] },
+            { id: 26, q: "Мұражай көрмесіне қойылған бұйым:", opts: ["Экспонат", "Лирика", "Эрудит", "Драма", "Эпос"] },
+            { id: 27, q: "Кино қай жылы, қай жерде пайда болған:", opts: ["1895 ж. Францияда", "1894 ж. Англияда", "1892 ж. Италияда", "1890 ж. Грецияда", "1891 ж. Германияда"] },
+            { id: 28, q: "Қазақстанда шыққан блокбастер:", opts: ["Көшпенділер", "Қызжібек", "Хандық", "Отырар", "Алдаркөсе"] },
+            { id: 29, q: "Девиацияға өте бейім топ:", opts: ["Жастар", "Әйелдер", "Зейнеткер", "Жұмысшылар", "Полиция"] },
+            { id: 30, q: "Дыбысты кино шыққан уақыт:", opts: ["1926-1929жж", "1915-1919жж", "1848-1849жж", "1945-1948жж", "1925-1926жж"] },
+            { id: 31, q: "Фильм түсіру үшін дайындалған әдеби мәтін:", opts: ["Сценарий", "Триллер", "Драма", "Сиртаки", "Мюзикл"] },
+            { id: 32, q: "Адамның сыртқы түрі, бейнесі:", opts: ["Имидж", "Нәсіл", "Діни", "Жастар", "Бейне"] },
+            { id: 33, q: "Пайда мен табысты бірінші орынға қоятын этикалық ілім:", opts: ["Улитаризм", "Нигилизм", "Панегирик", "Альтуризм", "Позитивизм"] },
+            { id: 34, q: "Біреуді шамадан тыс мақтау:", opts: ["Панегирик", "Нигилизм", "Улитаризм", "Альтуризм", "Позитивизм"] },
+            { id: 35, q: "Адамдар арасындағы риясыздық:", opts: ["Альтуризм", "Нигилизм", "Улитаризм", "Панегирик", "Позитивизм"] },
+            { id: 36, q: "Антиктік ең үлкен театр:", opts: ["Колизей", "Буржуа", "Жоғарғы", "Туника", "Лаконизм"] },
+            { id: 37, q: "Дәстүрлі үнді қоғамында болған:", opts: ["Касталық жүйе", "Сословиялық иерархия", "Демократия", "Рулық", "Кландық жүйе"] },
+            { id: 38, q: "Түн ішінде сүйіктілерінің терезесі алдында шырқалатын өлеңдер:", opts: ["Серенада", "Фламенко", "Ваганттар", "Опера", "Романс"] },
+            { id: 39, q: "Гитара сүйемелдеуімен ән айтылып биленетін Испан биі:", opts: ["Фламенко", "Серенада", "Ваганттар", "Опера", "Романс"] },
+            { id: 40, q: "Трагедия атасы:", opts: ["Эсхил", "Геродот", "Фалес", "Маркс", "Платон"] },
+
+            // 2-БӨЛІМ (41-80)
+            { id: 41, q: "Қайта өрлеу басталған ел:", opts: ["Италия", "Испания", "Греция", "Франция", "Англия"] },
+            { id: 42, q: "Дон Кихот романын жазған:", opts: ["Мигель де Сервантес", "Рафаэль Санти", "Алигьери Данте", "Ф.Петрарка", "Д.Визари"] },
+            { id: 43, q: "Бұл стильдің аты «империя» деген француз сөзінен пайда болған:", opts: ["Ампир", "Рококо", "Евгеника", "Барокко", "Диверсия"] },
+            { id: 44, q: "Латын тіліндегі аударғанда “институт” ол:", opts: ["Қондыру", "Өлшем", "Қабат", "Теңсіздік", "Теңдік"] },
+            { id: 45, q: "18 ғ бірінші жартысында Францияда пайда болған, «тас сынықтары» деген стильді қалай атайды:", opts: ["Рококо", "Ампир", "Евгеника", "Барокко", "Диверсия"] },
+            { id: 46, q: "16-18 ғғ. Пайда болған көркемдік, итальянша «таң қаларлық» деген ұғымды білдіретін стильді қалай атайды:", opts: ["Барокко", "Ампир", "Евгеника", "Рококо", "Диверсия"] },
+            { id: 47, q: "«Париждегі Құдай ана соборы» романын жазған автор:", opts: ["В.Гюго", "О.Конт", "И.Кант", "Гете", "Гегель"] },
+            { id: 48, q: "1909 ж «ген» терминін енгізген кім:", opts: ["Иогансен", "Уотсен", "Томсон", "Эйнштейн", "Чапек"] },
+            { id: 49, q: "1920 ж робот терминін енгізген кім:", opts: ["Чапек", "Уотсен", "Томсон", "Эйнштейн", "Иогансен"] },
+            { id: 50, q: "Әдебиет пен өнердегі дағдарыстың жалпы атауы:", opts: ["Декаданс", "Скетч", "Барокко", "Компакт", "Ампир"] },
+            { id: 51, q: "Маугли туралы жазған кім:", opts: ["Киплинг", "Кристи", "Мазина", "Кальман", "Вильмут"] },
+            { id: 52, q: "Экспрессионизм негізін салушы кім:", opts: ["Мунк", "Пикассо", "Карамзин", "Кальман", "Вильмут"] },
+            { id: 53, q: "Жалпыға ортақ өнер:", opts: ["Поп-арт", "Футуризм", "Сюрреализм", "Кубизм", "Фовизм"] },
+            { id: 54, q: "Болашақтың жаңа мәдениеті:", opts: ["Футуризм", "Поп-арт", "Сюрреализм", "Кубизм", "Фовизм"] },
+            { id: 55, q: "Реализмге қарсы бағытталған, оның атауы «реализмнен жоғары» деген ұғымды білдіреді:", opts: ["Сюрреализм", "Поп-арт", "Футуризм", "Кубизм", "Фовизм"] },
+            { id: 56, q: "Кубизмнің негізін салушы кім:", opts: ["П.Пикассо", "О. Конт", "Г. Спенсер", "К.Маркс", "М.Вебер"] },
+            { id: 57, q: "Халық шығармашылығының ғылыми атауы:", opts: ["Фольклор", "Поп-арт", "Респондент", "Футуризм", "Дәстүрлі"] },
+            { id: 58, q: "Қоғамдағы жоғарғы тапқа тән мәдениет қалай аталады:", opts: ["Элиталық мәдениет", "Дәстүрлі мәдениет", "Қоғамдық мәдениет", "Халықтық мәдениет", "Ұлттық мәдениет"] },
+            { id: 59, q: "Халықтың көңілін көтеруге және жақсы пайда түсіруге арналған шығармашылық:", opts: ["Бұқаралық мәдениет", "Дәстүрлі мәдениет", "Қоғамдық мәдениет", "Халықтық мәдениет", "Ұлттық мәдениет"] },
+            { id: 60, q: "Ертеде қалыптасқан, тұрақты мәдениет:", opts: ["Дәстүрлі мәдениет", "Элиталық мәдениет", "Қоғамдық мәдениет", "Халықтық мәдениет", "Ұлттық мәдениет"] },
+            { id: 61, q: "Андронов мәдениеті қашан қалыптасты:", opts: ["4 мың жыл бұрын", "5 мың жыл бұрын", "3 мың жыл бұрын", "2 мың жыл бұрын", "1 мың жыл бұрын"] },
+            { id: 62, q: "Андроновшылардың діні:", opts: ["Зороастризм", "Ислам", "Шаманизм", "Фетишизм", "Тотемизм"] },
+            { id: 63, q: "1987 ж Жетіқара қаласына жақын жерден қандай қала орны ашылды:", opts: ["Аркаим", "Андронов", "Отырар", "Есік", "Испиджаб"] },
+            { id: 64, q: "Алтын Адамды тапқан ғалым:", opts: ["Қ.Ақышев", "Қ.Сатпаев", "Ш.Уалиханов", "М.Шолохов", "С.Уланов"] },
+            { id: 65, q: "Алтын Адамды қай жылдары зерттеген:", opts: ["1969-1972 жж", "1970-1971 жж", "1972-1973 жж", "1974-1975 жж", "1976-1977 жж"] },
+            { id: 66, q: "Қазір Алтын Адам қайда сақталуда:", opts: ["Астанада", "Алматыда", "Англияда", "Ресейде", "Францияда"] },
+            { id: 67, q: "Белгілі бір аңдар мен құстардың ерекше белгілерін көрсету:", opts: ["Стилизация", "Гипотезалар", "Полихром", "Бейнелеу", "Тәңірлік"] },
+            { id: 68, q: "Түріктердің көне замандағы діні:", opts: ["Тәңірлік", "Гипотезалар", "Полихром", "Бейнелеу", "Стилизация"] },
+            { id: 69, q: "Тәңірі сөзінің мағынасы қандай:", opts: ["Көк аспан", "Жер ұйық", "Бақсы", "Бөрі", "Стиль"] },
+            { id: 70, q: "«Қыз Жібек» фильмін түсірген кім:", opts: ["С.Қожықов", "Қ.Тастанбеков", "Ш.Айманов", "А.Әшімов", "Т. Жаманқұлов"] },
+            { id: 71, q: "Асан Қайғының халқы үшін іздеген қонысы:", opts: ["Жерұйық", "Барса келмес", "Көк аспан", "Жұмсақ жер", "Туған жер"] },
+            { id: 72, q: "«Зар заманды» шығарған:", opts: ["Асан Қайғы", "Әл-Фараби", "Қорқыт ата", "М.Қашқари", "Ж.Баласағұн"] },
+            { id: 73, q: "«Музыка туралы үлкен кітап» авторы кім:", opts: ["Әл-Фараби", "Асан Қайғы", "Қорқыт ата", "М.Қашқари", "Ж.Баласағұн"] },
+            { id: 74, q: "Кітаб-и Қорқыт кітабының авторы кім:", opts: ["Қорқыт ата", "Асан Қайғы", "Әл-Фараби", "М.Қашқари", "Ж.Баласағұн"] },
+            { id: 75, q: "«Құдатғу Білік» кітабын жазған кім:", opts: ["Ж.Баласағұн", "Асан Қайғы", "Әл-Фараби", "М.Қашқари", "Қорқыт ата"] },
+            { id: 76, q: "Орыс тілінде толық көлемде «Құдатғу Білік» кітабы қай жылы басылған:", opts: ["1983 ж", "1984 ж", "1985 ж", "1986 ж", "1987 ж"] },
+            { id: 77, q: "Қазақ тіліне «Құдатғу Білікті» аударған ғалым:", opts: ["А.Егеубаев", "А.Яссауи", "Ш.Уалиханов", "А.Құнанбаев", "С.Қожықов"] },
+            { id: 78, q: "Махмуд Қашқаридің кітабы қалай аталады:", opts: ["Диуани лұғат ат түрік", "Қорқыт ата", "Жеті жарғы", "Хикмет", "Құдатғу Білік"] },
+            { id: 79, q: "А. Яссауи өмір сүрген жылдар:", opts: ["1103-1166 жж", "1100-1160 жж", "1200-1266 жж", "1150-1216 жж", "1105-1170 жж"] },
+            { id: 80, q: "Хикмет кітабының авторы кім:", opts: ["А.Яссауи", "Асан Қайғы", "Әл-Фараби", "М.Қашқари", "Қорқыт ата"] },
+
+            // 3-БӨЛІМ (81-120)
+            { id: 81, q: "Жеті жарғыны қабылдаған кім:", opts: ["Тәуке хан", "Қасым хан", "Абылай хан", "Керей хан", "Әбілқайыр хан"] },
+            { id: 82, q: "Қазақтар қай түсті ерекше пір тұтқан:", opts: ["Ақ", "Көк", "Ала", "Сары", "Қара"] },
+            { id: 83, q: "Қазақтардың XVIII ғ құқықтық құжаты:", opts: ["Жеті жарғы", "Яссы", "Жер құны", "Сопылық", "Ата заң"] },
+            { id: 84, q: "Тұңғыш рет қырғыздың «Манас» эпосын халық аузынан жазып алған:", opts: ["Ш.Уалиханов", "А.Яссауи", "А.Егеубаев", "А.Құнанбаев", "С.Қожықов"] },
+            { id: 85, q: "Қабырғамен қоршалған, өзін-өзі қорғай алатын қала:", opts: ["Шахристан", "Рабат", "Шаңырақ", "Дромадер", "Тарихи"] },
+            { id: 86, q: "Шахристан сыртындағы қолөнершілер тұратын қала бөлігі:", opts: ["Рабат", "Айлық", "Шаңырақ", "Дромадер", "Тарихи"] },
+            { id: 87, q: "Қазақ дәстүрінде үй, отбасы символы:", opts: ["Шаңырақ", "Айлық", "Рабат", "Дромадер", "Тарихи"] },
+            { id: 88, q: "О. Конт қандай концепцияның авторы:", opts: ["Позитивизмнің", "Тарихының", "Формализмнің", "Реллятивизмнің", "Структурализмнің"] },
+            { id: 89, q: "“Құрлымдық антропология” жұмысының авторы:", opts: ["К. Леви – Стросс", "Л. Леви – Брюлль", "О. Кант", "Ж. Сен – Симон", "Р. Мертон"] },
+            { id: 90, q: "Сарыарқа күйінің авторы:", opts: ["Құрманғазы", "Сүйінбай", "Дина", "Доспамбет", "Ықылас"] },
+            { id: 91, q: "«Біржан мен Сара» операсының авторы кім:", opts: ["М. Төлебаев", "Сүйінбай", "Құрманғазы", "Доспамбет", "Ықылас"] },
+            { id: 92, q: "Қай жылы музыкалық радио-хабар ашылды:", opts: ["1931 ж", "1932 ж", "1933 ж", "1934 ж", "1935 ж"] },
+            { id: 93, q: "Қай жылы филармония құрылды:", opts: ["1935 ж", "1945 ж", "1948 ж", "1950 ж", "1965 ж"] },
+            { id: 94, q: "1934 ж Құрманғазы атындағы қазақ халық аспаптар оркестрін құрған кім:", opts: ["А.Жұбанов", "Қ.Тастанбеков", "Ш.Айманов", "А.Әшімов", "Т. Жаманқұлов"] },
+            { id: 95, q: "Қазақстан композиторлар одағы қашан құрылды:", opts: ["1939 ж", "1940 ж", "1946 ж", "1952 ж", "1955 ж"] },
+            { id: 96, q: "Қазақстан композиторлар одағының тұңғыш төрағасы кім:", opts: ["Е.Брусиловский", "Қ.Тастанбеков", "Ш.Айманов", "А.Әшімов", "Т. Жаманқұлов"] },
+            { id: 97, q: "1944 ж музыканттар мен әншілерді даярлау үшін Алматыда ашылған жоғары оқу орны:", opts: ["Консерватория", "Философия", "Университет", "Институт", "Музыкалық колледж"] },
+            { id: 98, q: "Бірінші болып Қазақстан халық әртісі атағын кім алды:", opts: ["А.Затаевич", "Қ.Тастанбеков", "Ш.Айманов", "А.Әшімов", "Т. Жаманқұлов"] },
+            { id: 99, q: "Құрманғазының сүйікті шәкіртін атаңыз:", opts: ["Д.Нұрпейісова", "Қ.Тастанбеков", "Ш.Айманов", "А.Әшімов", "Т. Жаманқұлов"] },
+            { id: 100, q: "Ол Еуропаға бірінші болып қазақ халқының өнерін танытты:", opts: ["Ә.Қашаубаев", "Қ.Тастанбеков", "Ш.Айманов", "А.Әшімов", "Т. Жаманқұлов"] },
+            { id: 101, q: "1926 ж қазақтың тұңғыш кәсіби театры қай жерде ашылған:", opts: ["Қызылордада", "Алматыда", "Таразда", "Шымкентте", "Оралда"] },
+            { id: 102, q: "Қазақтың «Амангельді» атты тұңғыш фильмінің музыкасын жазған кім:", opts: ["А.Жұбанов", "Қ.Тастанбеков", "Ш.Айманов", "А.Әшімов", "Т. Жаманқұлов"] },
+            { id: 103, q: "Қазақтың тұңғыш кәсіби театрының шымылдығы қандай қойылыммен ашылды:", opts: ["Еңлік-Кебек", "Қыз Жібек", "Қозы Көрпеш-Баян сұлу", "Амангельді", "Зар заман"] },
+            { id: 104, q: "1934 ж М.Әуезов атындағы драма театры ғимаратының алдындағы М.Әуезов ескерткішінің мүсіншісі кім:", opts: ["Е.А Сергебаев", "О.Ж.Баймырзаев", "М.Ф.Жақсылықов", "А.С.Қайнарбаев", "А.В.Затаевич"] },
+            { id: 105, q: "1934 ж көрермен назарына ұсынылған алғашқы қазақ операсын атаңыз:", opts: ["Қыз Жібек", "Еңлік-Кебек", "Қозы Көрпеш-Баян сұлу", "Амангельді", "Зар заман"] },
+            { id: 106, q: "Алматыда қай жылы мемлекеттік көпшілік кітапхана ұйымдастырылды:", opts: ["1931 ж", "1932 ж", "1944 ж", "1952 ж", "1962 ж"] },
+            { id: 107, q: "Екі ішекті қазақ халық аспабы:", opts: ["Домбыра", "Балалайка", "Аса таяқ", "Қобыз", "Сырнай"] },
+            { id: 108, q: "Әткеншек теуіп, өлең айтып сайысатын ұлттық ойын қалай аталады:", opts: ["Алтыбақан", "Тоғызқұмалақ", "Серенада", "Қызыл таң", "Қыз қуу"] },
+            { id: 109, q: "1968 ж Қазақ қыздар институтында қандай вокальдық-аспаптық ансамбль ұйымдастырылған:", opts: ["Айгүл", "Гүлдер", "Қызғалдақ", "Қыздар", "Отырар сазы"] },
+            { id: 110, q: "1969 ж Г.Ғалиеваның ұйымдастырған ансамблі:", opts: ["Гүлдер", "Айгүл", "Қызғалдақ", "Қыздар", "Отырар сазы"] },
+            { id: 111, q: "Ұлтаралық музыка және өлең фестивалі «Азия дауысы» қашан ашылды:", opts: ["1990 ж", "1991 ж", "1992 ж", "1993 ж", "1994 ж"] },
+            { id: 112, q: "\"Отырар сазы\" оркестрін ұйымдастырушы:", opts: ["Н.Тілендиев", "О.Ж.Баймырзаев", "М.Ф.Жақсылықов", "А.С.Қайнарбаев", "А.В.Затаевич"] },
+            { id: 113, q: "Қазақстанда қай жыл «Мәдениет жылы» деп аталды:", opts: ["2000 ж", "2001 ж", "2003 ж", "2005 ж", "2010 ж"] },
+            { id: 114, q: "Қазақстан Республикасындағы Конституция күні:", opts: ["30 тамыз", "28 қаңтар", "2 маусым", "26 желтоқсан", "22 қыркүйек"] },
+            { id: 115, q: "Мемлекеттің рәміздері бекітілген жыл:", opts: ["1992 ж", "1995 ж", "1997 ж", "1991 ж", "1998 ж"] },
+            { id: 116, q: "ҚР Президентінің «Қазақстан-2030» Жолдауы қай жылы жарық көрді:", opts: ["1997 ж", "1998 ж", "1999 ж", "1996 ж", "2000 ж"] },
+            { id: 117, q: "Теңге енгізілген мерзім:", opts: ["1993 ж 15 қараша", "1992 ж 10 қазан", "1995 ж 15 маусым", "1997 ж 5 қаңтар", "1991 ж 1 мамыр"] },
+            { id: 118, q: "Ауыл жылдары деп жарияланған жылдарды көрсетіңіз:", opts: ["2003-2005 жж", "2002-2005 жж", "2000-2002 жж", "2003-2004 жж", "2005-2007 жж"] },
+            { id: 119, q: "К.Маркс пен Ф.Энгельстің «Коммунистік партия Манифестін» қазақ тіліне аударған кім:", opts: ["Ә.Бөкейханов", "О.Ж.Баймырзаев", "М.Ф.Жақсылықов", "А.С.Қайнарбаев", "А.В.Затаевич"] },
+            { id: 120, q: "«Айқап» журналын дайындап, баспадан шығарған кім:", opts: ["М.Сералин", "Ә.Бөкейханов", "М.Ф.Жақсылықов", "А.С.Қайнарбаев", "А.В.Затаевич"] },
+
+            // 4-БӨЛІМ (121-160)
+            { id: 121, q: "«Қазақ» газетін ұйымдастырған кім:", opts: ["А.Байтұрсынов", "М.Сералин", "Ә.Бөкейханов", "А.С.Қайнарбаев", "А.В.Затаевич"] },
+            { id: 122, q: "«Қазақ» газетінің басылым көрген жылдары:", opts: ["1913-1918 жж", "1914-1915 жж", "1917-1918 жж", "1919-1920 жж", "1922-1925 жж"] },
+            { id: 123, q: "20 жасында Сопот қаласында эстрадалық әндер байқауында «Алтын Орфейді» жеңіп алған кім:", opts: ["Р.Рымбаева", "Н.Есқалиева", "К.Байсейітова", "Б.Төлегенова", "Е.Серкебаев"] },
+            { id: 124, q: "Қазақ тіліндегі тұңғыш мәдениеттану кітабының авторы:", opts: ["Т.Х.Ғабитов", "А.Батұрсынов", "М.Сералин", "Ә.Бөкейханов", "А.В.Затаевич"] },
+            { id: 125, q: "Сәнді эстрадалық өлең немесе әуен:", opts: ["Шлягер", "Шансон", "Шапито", "Дәстүрлі", "Рояль"] },
+            { id: 126, q: "Сызықтар арқылы жасалған сурет:", opts: ["Графика", "Шлягер", "Шансон", "Шапито", "Рояль"] },
+            { id: 127, q: "Медеу ашылған жыл:", opts: ["1951 ж", "1952 ж", "1953 ж", "1955 ж", "1963 ж"] },
+            { id: 128, q: "«Жизель» балетін шығарған композитор:", opts: ["А.Адан", "И.Гете", "И.Чайковский", "Ф.Минкус", "К.Маркс"] },
+            { id: 129, q: "Грек тіліндегі «кездесетін жер» деген сөз:", opts: ["Театр", "Опера", "Серенада", "Ойын-сауық", "Пародия"] },
+            { id: 130, q: "Айырбас теориясының авторы:", opts: ["Дж. Хоманс", "Э. Гидденс", "Ж.К. Леви – Стросс", "И. Гофман", "Дж. Мид"] },
+            { id: 131, q: "“Халық көтерілісі” еңбектің авторы:", opts: ["Х. Ортего-и-Гассет", "З. Фрейд", "Т. Адорно", "К. Хорни", "Э. Фромм"] },
+            { id: 132, q: "“Жақсы қоғам” еңбектің авторы:", opts: ["Э. Фромм", "З. Фрейд", "Т. Адорно", "К. Маркс", "К. Хорни"] },
+            { id: 133, q: "“Біздің заман диагнозы” еңбектің авторы:", opts: ["К. Манхейм", "Р. Миллс", "Р. Мертон", "Дж. Мид", "Г. Спенсер"] },
+            { id: 134, q: "Кеппеген сылаққа салынған сурет:", opts: ["Фреска", "Шлягер", "Шансон", "Шапито", "Рояль"] },
+            { id: 135, q: "Мадридтегі сурет мұражайы:", opts: ["Прадо", "Эрмитаж", "Лувр", "Ла Скала", "Драма"] },
+            { id: 136, q: "Париждегі Францияның сурет мұражайы:", opts: ["Лувр", "Прадо", "Эрмитаж", "Ла Скала", "Драма"] },
+            { id: 137, q: "ХХ ғ 60 жылдары кең таралған, грек биі деп саналатын топтық би:", opts: ["Сиртаки", "Шлягер", "Шансон", "Шапито", "Рояль"] },
+            { id: 138, q: "КСРО-дағы тұңғыш дыбысты фильм:", opts: ["Өмірге жолдама", "Бақытсыз Жамал", "Еңлік-Кебек", "Қозы Көрпеш-Баян сұлу", "Амангельді"] },
+            { id: 139, q: "Ол жалпы, соғыстардың барлық түріне қарсы:", opts: ["Пацифист", "Одиоз", "Мизантроп", "Меркантилизм", "Шовинизм"] },
+            { id: 140, q: "Ол адамдарды жек көреді:", opts: ["Мизантроп", "Пацифист", "Одиоз", "Меркантилизм", "Шовинизм"] },
+            { id: 141, q: "Құпия о дүниелік күштерге сену:", opts: ["Мистика", "Пацифист", "Одиоз", "Меркантилизм", "Шовинизм"] },
+            { id: 142, q: "Шахматты ойлап шығарған ел:", opts: ["Үндістан", "Қытай", "Жапония", "Дания", "Германия"] },
+            { id: 143, q: "Ежелгі Үнді халқының киелі кітаптары:", opts: ["Веда", "Авеста", "Інжу", "Библия", "Каста"] },
+            { id: 144, q: "Өте кішкентай ағаштар өсіру өнері:", opts: ["Банзай", "Кабуки", "Кебана", "Самурай", "Бакуфу"] },
+            { id: 145, q: "Алғашқы Жапон театры:", opts: ["Но", "Ко", "Ве", "То", "Ми"] },
+            { id: 146, q: "Бұл театрдың әртістері тек ер адамдар ғана:", opts: ["Кабуки", "Банзай", "Кебана", "Самурай", "Бакуфу"] },
+            { id: 147, q: "Грекиядағы еркін қарапайым халық:", opts: ["Демос", "Этнос", "Тайпа", "Әйелдер", "Жастар"] },
+            { id: 148, q: "Әйелдер үшін сұлулық үлгісі:", opts: ["Венера құдайы", "Аврора құдайы", "Антей құдайы", "Амур құдайы", "Аполлон құдайы"] },
+            { id: 149, q: "Таң сәрі әйел құдайы:", opts: ["Аврора құдайы", "Венера құдайы", "Антей құдайы", "Амур құдайы", "Аполлон құдайы"] },
+            { id: 150, q: "Адамдар арасындағы тілдің мәні, тәртібін реттейтін ғылым:", opts: ["Этнометодология", "Құрылымдық", "Социобиология", "Позитивизм", "Психоанализ"] },
+            { id: 151, q: "Мақсатқа жетуге арналған ірі өкілдік топтамасы:", opts: ["Ұйым", "Когорта", "Популяция", "Отбасы", "Мемлекет"] },
+            { id: 152, q: "Мәдени мұраны зерттеудің аспектілері:", opts: ["тарихи және мәдени ескерткіштерді қайта өңдеу, қалпына келтіру және мұражайларға айналдыру", "жобалармен айналысу, шетелдіктерге импорттау", "Дамыған 30 елдің қатарына кіру үшін жағдай жасау", "Елбасының тапсырмасы, оны орындалуын бақылау", "Елімізді дүниежүзілік аренаға шығару"] },
+            { id: 153, q: "Егеменді Қазақстанда мәдениетті қалыптастыру қалай өтті:", opts: ["Көптеген қиыншылықтармен, қарама- қайшылықтарды бастан кешірумен", "оңайлықпен", "саясатпен қырқысумен", "мемлекет аралық келіспеушіліктерден", "басқа елдерге еліктеушіліктен"] },
+            { id: 154, q: "Қазақстандағы мемлекеттің және мәдениеттің жемісті диалогы:", opts: ["Мәдени Мұра", "Қазақстан 2030", "Қазақстан 2050", "Президенттің жарлықтары", "президенттің жолдаулары"] },
+            { id: 155, q: "«Мәдени мұра» бағдарламасын Қазақстан Республикасының Тұңғыш Президенті Нұрсұлтан Әбішұлы Назарбаев не деп көрсетті:", opts: ["«ұлттық руханияттың дамуына өзінің игі ықпалын тигізеді» деп атап көрсетті", "Келешекте дамуға ықпал етеді деді", "Дамыған 30 елдің қатарына кіруге көмектеседі деді", "Басқа мемлекеттермен экономикалық жағдайды жақсартады деді", "Ақша ресурс айналымына оң әсері бар деп атып көрсетті"] },
+            { id: 156, q: "Қазақстан Республикасының Президенті Нұрсұлтан Әбішұлы Назарбаевтың 2008 жылғы 13 маусымдағы жобасы:", opts: ["Мәдени Мұра", "Қазақстан 2030", "Қазақстан 2050", "Президенттің жарлықтары", "президенттің жолдаулары"] },
+            { id: 157, q: "Қазақ халқының музыка мәдениеті қай ғасырда жақсы дамыды:", opts: ["20 ғасыр", "21 ғасыр", "20 ғ басында", "19 ортасында", "19 ғасырдың екінші жартысы"] },
+            { id: 158, q: "20 ғасырдағы танымал әндер:", opts: ["«Гәкку» (Үкілі Ыбырай), «Майдақоңыр» (Естай)", "«Ләйлі» және «Елім Ай»", "«Шартарапта ел аман ба?»", "«Кең жайлауым»", "«Алмалым»"] },
+            { id: 159, q: "«Полис» дегеніміз:", opts: ["қала", "мәдениет", "табиғат", "мемлекет", "адамдар тобы"] },
+            { id: 160, q: "Барлық ұлттар өз дамуында үш дәуірді бастан кешіреді деген кім:", opts: ["Джанбаттиста Вико", "Иммануиль Кант", "Фридрих Шеллинг", "Эдуард Тайлор", "Карл Маркс"] },
+
+            // 5-БӨЛІМ (161-201)
+            { id: 161, q: "“Европаның құлдырауы” (“Закат Европы”) жұмысының авторы:", opts: ["Освальд Шпенглер", "Джанбаттиста Вико", "Арнольд Тойнби", "Иммануиль Кант", "Карл Маркс"] },
+            { id: 162, q: "Миф бұл:", opts: ["аңыз", "роман", "тарих", "мәдениет", "білім"] },
+            { id: 163, q: "Өмір бойы бостандық және мәдениет туралы жазған орыстың ұлы ғалымы:", opts: ["Н.А.Бердяев", "А.Я.Каменский", "А.С.Пушкин", "П.Сорокин", "барлығы"] },
+            { id: 164, q: "Жер бетіндегі әлемдік билікке ұмтылған ең алғашқы мемлекет, ең алғашқы империя:", opts: ["Ежелгі Мысыр", "Месопотамия", "Үндістан", "Қытай", "Вавилон"] },
+            { id: 165, q: "Ежелгі Мысыр мәдениетінің аса маңызды ерекшелігі:", opts: ["өлімге қарсылығы, оны қабылдамауы", "адамдардың теңдігі", "адамдардың касталарға жіктелуі", "діндерге сенбеуі", "барлық жауабы дұрыс"] },
+            { id: 166, q: "Б.д.д. нешінші мыңжылдықтарда фараондарға арналған пирамидалар мен ғибадатханалар салына бастады:", opts: ["Б.д.д. 3-2 мыңжылдықтарда", "Б.д.д. 4-3 мыңжылдықтарда", "Б.д.д. 2-1 мыңжылдықтарда", "Б.д.д.1 мыңжылдықтарда", "дұрыс жауабы жоқ"] },
+            { id: 167, q: "Ең зор, ең көрнекті пирамидалардың бірі:", opts: ["Хеопс", "Джосер", "Сенусерт", "Аменемхет", "Нефертити"] },
+            { id: 168, q: "Хеопс пирамидасының биіктігі қанша метр:", opts: ["147", "150", "184", "190", "244"] },
+            { id: 169, q: "Мысырлықтардың дүниежүзілік мәдениетке қосқан аса зор үлесі:", opts: ["ең алғашқы болып жазу-сызуды ойлап тапты", "ең алғаш болып көне қалаларды зерттей бастады", "ең алғаш болып дінді ойлап тапты", "ең алғаш болып шаманизмге көп көңіл бөлді", "ең алғаш табиғат құбылыстарына көңіл аудара бастады"] },
+            { id: 170, q: "Қосөзеннің ең ежелгі мәдениеті:", opts: ["Шумер-Аккад", "Вавилон", "Ассирия", "Иран", "дұрыс жауабы жоқ"] },
+            { id: 171, q: "Вавилон мәдениетінің аса көрнекті ескерткіші:", opts: ["тасқа ойылып жазылған Хамураппи патшаның заңдары", "Пирамидалар", "тастардан жасалған көне ғибадатханалар", "көне салынған қалалары", "Тастардан жасалған ғибадатханалы мен пирамидалары"] },
+            { id: 172, q: "Қосөзенді мекендеген ежелгі халықтардың наным-сенімдерінің арасында қайсысы ерекше орын алған:", opts: ["суға табыну", "отқа табыну", "күнге табыну", "тасқа табыну", "жануарларға табыну"] },
+            { id: 173, q: "Үнділердің ең ежелгі кітабы:", opts: ["Веда", "Авеста", "Зороастра", "Библия", "Трипитака"] },
+            { id: 174, q: "Үндістандағы эпикалық әдебиеттің көрнекті шығармалары:", opts: ["\"Рамаяна\" және \"Махабхарата\"", "\"Кришна\" және \"Вишну\"", "\"Веда\" және \"Трипитака\"", "\"Шудралар\" және \"Абыздар\"", "дұрыс жауабы жоқ"] },
+            { id: 175, q: "Кун Фу Цзы қай кезеңде өмір сүрді:", opts: ["Б.д.д.VI ғасыр", "Б.д.д.VII ғасыр", "Б.д.д.VIII ғасыр", "Б.д.д.IV ғасыр", "Б.д.д.V ғасыр"] },
+            { id: 176, q: "Қытай ғалымдары б.д.д. III ғасырда Дүниежүзінде бірінші болып нелерді ойлап тапты:", opts: ["магниттік құрал мен су диірменін", "жыл күнтізбесін", "медициналық еңбектерді", "жазу мен сызуды ойлап тапты", "күн сағатын"] },
+            { id: 177, q: "Мона Лиза портретінің авторы:", opts: ["Леонардо да Винчи", "Рафаэло", "Микеланжело", "Дюрер", "Э.Роттердамский"] },
+            { id: 178, q: "Таза романтизм бағытының отаны:", opts: ["Германия", "Англия", "Италия", "Испания", "Франция"] },
+            { id: 179, q: "Қай француз реалист-жазушысының шығармашылығы батысеуропалық реализмнің асқар шыңы деп танылған:", opts: ["Оноре де Бальзак", "Мериме", "Стендаль", "Ги де Мопассан", "Флобер"] },
+            { id: 180, q: "XIX ғасырда музыкалық опера өнеріндегі реализмнің ең үздік саналған шығармаларының авторы, итальяндық ұлы композитор:", opts: ["Джузеппе Верди", "Жорж Бизе", "Ф.Милле", "Джон Констебль", "Теодор Жерико"] },
+            { id: 181, q: "ХХ ғасырдың 20 жылдары Францияда көркем өнердің жаңа ағымы өріс алды:", opts: ["сюрреализм", "реализм", "абстракционизм", "натурализм", "импрессионизм"] },
+            { id: 182, q: "Арабтың IX ғасырдағы географы Әл-Якуби \"киіз басуға ең шебер халық\" деп кімдерді бағалаған:", opts: ["түріктерді", "гректерді", "қырғыздарды", "француздарды", "қазақтарды"] },
+            { id: 183, q: "Түркі қағандары жазда жібек шатырларда тұрған, оның басқаша атауы:", opts: ["орда", "шатыр", "киіз үй", "саман үй", "бекеттер"] },
+            { id: 184, q: "\"Ғылымдар энциклопедиясы\" авторы:", opts: ["Әл-Фараби", "Ж.Баласағұни", "Аристотель", "А.Құнанбаев", "И.Кант"] },
+            { id: 185, q: "М.Қашқариді ғылым әлеміне қай еңбегі танытты:", opts: ["\"Диуани лұғат-ат-түрік\"", "\"Құдатғу білік\"", "\"Қайырымды қала тұрғындары\"", "\"Дана халық\"", "\"Жан туралы\""] },
+            { id: 186, q: "Абдыра дегеніміз:", opts: ["киім-кешек немесе басқа да бағалы заттарды сақтауға арналған сандық", "адамның жатып тынығуы үшін пайдаланылатын жиһаз түрі", "әр түрлі түске боялған мақта мен жіптен тоқылған төсеніш", "тамақты сақтауға арналған ыдыс", "ыдыс-аяқ салуға арналған қапшық"] },
+            { id: 187, q: "Тамақ сақтауға арналған сандыққа ұқсас ағаш бұйым:", opts: ["Кебеже", "Жүкаяқ", "Сырмақ", "Сандыққап", "Аяққап"] },
+            { id: 188, q: "XV-XVIII ғасырлардағы елдің әлеуметтік тіршілі, халық тағдыры, арман-мұраты қандай ақын-жыраулардың поэзиясынан көрініс тапты:", opts: ["Асан Қайғы, Қазтуған, Шалкиіз, Үмбетей, Бұқар жырау", "Абай Құнанбаев, Шәкәрім Құдайбердиев, Шоқан Уәлиханов", "Мағжан Жұмабаев, Міржақып Дулатов, Ілияс Жансүгіров", "барлық жауап дұрыс", "Тәуке хан, Бұқар жырау"] },
+            { id: 189, q: "Кезінде “екінші Аристотель” деп кімді атаған:", opts: ["Әбу Насыр әл-Фараби", "Жүсіп Баласағұни", "Қожа Ахмет Йассауи", "Шоқан Уәлиханов", "Ыбырай Алтынсарин"] },
+            { id: 190, q: "Сыртқы жаудан қорған боларлық қолайлы жер – “Жерұйықты” іздеген, халқының болашағын ойлаған ақын, жырау кім:", opts: ["Асанқайғы Сәбитұлы", "Абай Құнанбаев", "Ыбырай Алтынсарин", "Шоқан Уәлиханов", "Міржақып Дулатов"] },
+            { id: 191, q: "”Құдатғу білік”(“Бақытқа жеткізуші білік”) дастанының авторы:", opts: ["Жүсіп Баласағұни", "Шоқан Уәлиханов", "Қожа Ахмет Йассауи", "Әбу Насыр Әл-Фараби", "Ибн Халдун"] },
+            { id: 192, q: "“Диуана Хикмет” (“Даналық кітабы”) шығармасының авторы:", opts: ["Қожа Ахмет Йассауи", "Шоқан Уәлиханов", "Әбу Насыр әл-Фараби", "Жүсіп Баласағұни", "Міржақып Дулатов"] },
+            { id: 193, q: "Демократия қай ғасырда пайда болды:", opts: ["Б.з.б. V ғасыр", "Б.з.б. VII ғасыр", "Б.з.б. I ғасыр", "Б.з.б. III ғасыр", "Б.з.б. IV ғасыр"] },
+            { id: 194, q: "Теологиялық теорияның негізін салушылар:", opts: ["Ф.Аквинский мен А.Августин", "Ж.Ж.Руссо мен Гегель", "Макиавелли мен Ш.Монтескье", "Платон мен Аристотель", "М.Вебер мен Токвиль"] },
+            { id: 195, q: "Қазақстан Республикасының территориясында материалдық және рухани мәдениетінің өзіндік ерекшелігі бар қанша ұлттар мен ұлыстар тұрады:", opts: ["140-тан астам", "150-ден астам", "130-дан астам", "120-дан астам", "110-нан астам"] },
+            { id: 196, q: "1939 ж қойылған алғашқы қазақ балетін атаңыз:", opts: ["Қалқаман-Мамыр", "Еңлік-Кебек", "Қозы Көрпеш-Баян сұлу", "Амангельді", "Зар заман"] },
+            { id: 197, q: "Көркем және деректі фильмдер киностудиясы – «Қазақфильм» негізі қашан қаланды:", opts: ["1944 ж", "1945 ж", "1946 ж", "1947 ж", "1948 ж"] },
+            { id: 198, q: "Қазақстанның ұлттық режиссерларының бірі, оның есімімен «Қазақфильм» киностудиясы аталған:", opts: ["Ш. Айманов", "О.Ж.Баймырзаев", "М.Ф.Жақсылықов", "А.С.Қайнарбаев", "А.В.Затаевич"] },
+            { id: 199, q: "Қазақстан Ғылым Академиясының бірінші президенті кім:", opts: ["Қ.И.Сатпаев", "О.Ж.Баймырзаев", "М.Ф.Жақсылықов", "А.С.Қайнарбаев", "А.В.Затаевич"] },
+            { id: 200, q: "Қазақтың тұңғыш романы:", opts: ["Бақытсыз Жамал", "Еңлік-Кебек", "Қозы Көрпеш-Баян сұлу", "Амангельді", "Зар заман"] },
+            { id: 201, q: "Қазақтың тұңғыш эпикалық романы:", opts: ["Абай жолы", "Бақытсыз Жамал", "Еңлік-Кебек", "Қозы Көрпеш-Баян сұлу", "Амангельді"] }
+        ];
+
+        // 5 Бөлімнің метадеректері
+        const BLOCKS_CONFIG = [
+            { id: 1, title: "1-бөлім", rangeText: "1 – 40 сұрақтар", desc: "Мәдениеттану негіздері, өнер және антикалық мәдениет", start: 0, end: 40, color: "from-blue-500 to-indigo-600" },
+            { id: 2, title: "2-бөлім", rangeText: "41 – 80 сұрақтар", desc: "Қайта өрлеу, Еуропа стильдері және көне түркі мұрасы", start: 40, end: 80, color: "from-indigo-500 to-purple-600" },
+            { id: 3, title: "3-бөлім", rangeText: "81 – 120 сұрақтар", desc: "Қазақ хандығы, ұлттық музыка, театр және Алаш баспасөзі", start: 80, end: 120, color: "from-purple-500 to-pink-600" },
+            { id: 4, title: "4-бөлім", rangeText: "121 – 160 сұрақтар", desc: "Әлемдік өнер, шығыс мәдениеті және Мәдени мұра бағдарламасы", start: 120, end: 160, color: "from-emerald-500 to-teal-600" },
+            { id: 5, title: "5-бөлім", rangeText: "161 – 201 сұрақтар", desc: "Ежелгі өркениеттер, қазақ этнографиясы және әдебиеті", start: 160, end: 201, color: "from-amber-500 to-orange-600" }
+        ];
+
+        // ==========================================
+        // 2. ҚОСЫМША КҮЙІ (STATE) ЖӘНЕ LOCALSTORAGE
+        // ==========================================
+        let appState = {
+            quizMode: 'practice', // 'practice' | 'exam'
+            soundEnabled: true,
+            darkMode: false,
+            blockStats: {}, // { 1: { bestScore: 38, total: 40 }, ... }
+            bookmarks: [],  // [1, 14, 64...]
+            mistakes: []    // [2, 19...]
+        };
+
+        let activeQuiz = {
+            type: 'block', // 'block' | 'random40' | 'mistakes' | 'bookmarks'
+            blockId: null,
+            title: '',
+            questions: [], // { id, q, shuffledOpts: [{text, isCorrect}], userAnswerIdx: null, hiddenIndices: [] }
+            currentIndex: 0,
+            streak: 0,
+            hintsLeft: 3,
+            startTime: null,
+            timerInterval: null,
+            secondsRemaining: 1800
+        };
+
+        // Деректерді жүктеу
+        function loadState() {
+            try {
+                const saved = localStorage.getItem('madeni_quiz_state_v1');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    appState = { ...appState, ...parsed };
+                }
+            } catch (e) {
+                console.error("LocalStorage оқу қатесі:", e);
+            }
+            applyTheme();
+            updateSoundIcon();
+        }
+
+        // Деректерді сақтау
+        function saveState() {
+            try {
+                localStorage.setItem('madeni_quiz_state_v1', JSON.stringify(appState));
+            } catch (e) {
+                console.error("LocalStorage сақтау қатесі:", e);
+            }
+        }
+
+        // ==========================================
+        // 3. ДЫБЫС ЭФФЕКТІЛЕРІ (WEB AUDIO API)
+        // ==========================================
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (!appState.soundEnabled) return;
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12); // G5
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'wrong') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(150, now + 0.22);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'finish') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.setValueAtTime(554.37, now + 0.1);
+                    osc.frequency.setValueAtTime(659.25, now + 0.2);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                    osc.start(now);
+                    osc.stop(now + 0.45);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            appState.soundEnabled = !appState.soundEnabled;
+            saveState();
+            updateSoundIcon();
+            showToast(appState.soundEnabled ? "🔊 Дыбыс қосылды" : "🔇 Дыбыс өшірілді");
+        }
+
+        function updateSoundIcon() {
+            const icon = document.getElementById('sound-icon');
+            if (icon) {
+                icon.setAttribute('data-lucide', appState.soundEnabled ? 'volume-2' : 'volume-x');
+                lucide.createIcons();
+            }
+        }
+
+        // ==========================================
+        // 4. ТАҚЫРЫП (DARK/LIGHT) ЖӘНЕ КОДТЫ КӨШІРУ
+        // ==========================================
+        function toggleTheme() {
+            appState.darkMode = !appState.darkMode;
+            saveState();
+            applyTheme();
+        }
+
+        function applyTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (appState.darkMode) {
+                html.classList.add('dark');
+                if (icon) icon.setAttribute('data-lucide', 'sun');
+            } else {
+                html.classList.remove('dark');
+                if (icon) icon.setAttribute('data-lucide', 'moon');
+            }
+            lucide.createIcons();
+        }
+
+        // HTML кодты буферге көшіру (iFrame қауіпсіз әдісімен)
+        function copySourceCode() {
+            try {
+                const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+                const textarea = document.createElement('textarea');
+                textarea.value = fullHtml;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                const successful = document.execCommand('copy');
+                document.body.removeChild(textarea);
+
+                if (successful) {
+                    showToast("✅ Сайттың толық HTML коды буферге көшірілді!", "success");
+                } else {
+                    showToast("⚠️ Көшіру мүмкін болмады, .html жүктеуді қолданыңыз.", "error");
+                }
+            } catch (err) {
+                showToast("⚠️ Қате орын алды.", "error");
+            }
+        }
+
+        // .html файл ретінде жүктеу
+        function downloadSourceCode() {
+            try {
+                const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+                const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'Madeniettanu_Quiz_201.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast("⬇️ Madeniettanu_Quiz_201.html жүктелді!", "success");
+            } catch (e) {
+                showToast("⚠️ Жүктеу кезінде қате шықты.", "error");
+            }
+        }
+
+        // ==========================================
+        // 5. ДАШБОРД ЖӘНЕ НАВИГАЦИЯ
+        // ==========================================
+        function switchView(viewId) {
+            ['view-dashboard', 'view-quiz', 'view-results', 'view-reference'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function goHome() {
+            clearInterval(activeQuiz.timerInterval);
+            renderDashboard();
+            switchView('view-dashboard');
+        }
+
+        function setQuizMode(mode) {
+            appState.quizMode = mode;
+            saveState();
+            const pBtn = document.getElementById('mode-practice-btn');
+            const eBtn = document.getElementById('mode-exam-btn');
+
+            if (mode === 'practice') {
+                pBtn.className = "flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm";
+                eBtn.className = "flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+            } else {
+                eBtn.className = "flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm";
+                pBtn.className = "flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+            }
+        }
+
+        function renderDashboard() {
+            setQuizMode(appState.quizMode);
+
+            // 5 Блокты генерациялау
+            const grid = document.getElementById('blocks-grid');
+            grid.innerHTML = '';
+
+            let totalBestCorrect = 0;
+
+            BLOCKS_CONFIG.forEach(block => {
+                const totalInBlock = block.end - block.start;
+                const stat = appState.blockStats[block.id] || { bestScore: 0 };
+                const percent = Math.round((stat.bestScore / totalInBlock) * 100);
+                totalBestCorrect += stat.bestScore;
+
+                const card = document.createElement('div');
+                card.className = "bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition-all flex flex-col justify-between gap-4";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r ${block.color} shadow-sm">
+                                ${block.title}
+                            </span>
+                            <span class="text-xs font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg">
+                                ${block.rangeText}
+                            </span>
+                        </div>
+                        <p class="text-sm font-medium text-slate-600 dark:text-slate-300 leading-snug">
+                            ${block.desc}
+                        </p>
+                    </div>
+
+                    <div class="space-y-3 pt-2">
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span class="text-slate-400">Үздік нәтиже:</span>
+                                <span class="text-indigo-600 dark:text-indigo-400">${stat.bestScore} / ${totalInBlock} (${percent}%)</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r ${block.color} rounded-full transition-all duration-500" style="width: ${percent}%"></div>
+                            </div>
+                        </div>
+
+                        <button onclick="startBlockQuiz(${block.id})" class="w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-slate-900 hover:bg-indigo-600 dark:bg-slate-800 dark:hover:bg-indigo-600 text-white transition flex items-center justify-center gap-2 active:scale-98">
+                            <span>Тестті бастау</span>
+                            <i data-lucide="play" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            // Жалпы статистиканы жаңарту
+            const overallPct = Math.round((totalBestCorrect / RAW_QUESTIONS.length) * 100);
+            document.getElementById('stat-overall-progress').textContent = `${overallPct}%`;
+            document.getElementById('stat-bookmarks-count').textContent = appState.bookmarks.length;
+            document.getElementById('stat-mistakes-count').textContent = appState.mistakes.length;
+
+            document.getElementById('badge-mistakes').textContent = `${appState.mistakes.length} сұрақ`;
+            document.getElementById('badge-bookmarks').textContent = `${appState.bookmarks.length} сұрақ`;
+
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 6. ТЕСТТІ БАСТАУ ЖӘНЕ НҰСҚАЛАРДЫ АРАЛАСТЫРУ
+        // ==========================================
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // Сұрақтарды дайындау (1-ші вариант әрқашан дұрыс екенін сақтап, варианттарды араластыру)
+        function prepareQuizQuestions(rawList) {
+            return rawList.map(item => {
+                const mappedOpts = item.opts.map((optText, idx) => ({
+                    text: optText,
+                    isCorrect: idx === 0 // Құжаттағы 1-ші вариант дұрыс!
+                }));
+                return {
+                    id: item.id,
+                    q: item.q,
+                    shuffledOpts: shuffleArray(mappedOpts),
+                    userAnswerIdx: null,
+                    hiddenIndices: []
+                };
+            });
+        }
+
+        function startBlockQuiz(blockId) {
+            const block = BLOCKS_CONFIG.find(b => b.id === blockId);
+            if (!block) return;
+            const slice = RAW_QUESTIONS.slice(block.start, block.end);
+            initQuizSession('block', blockId, `${block.title} (${block.rangeText})`, slice);
+        }
+
+        function startSpecialQuiz(type) {
+            if (type === 'random40') {
+                const randomSlice = shuffleArray(RAW_QUESTIONS).slice(0, 40);
+                initQuizSession('random40', null, "Кездейсоқ 40 сұрақ (Сынақ)", randomSlice);
+            } else if (type === 'mistakes') {
+                if (appState.mistakes.length === 0) {
+                    showToast("🎉 Сізде әзірге қате сұрақтар жоқ!", "success");
+                    return;
+                }
+                const list = RAW_QUESTIONS.filter(q => appState.mistakes.includes(q.id));
+                initQuizSession('mistakes', null, `Қатемен жұмыс (${list.length} сұрақ)`, list);
+            } else if (type === 'bookmarks') {
+                if (appState.bookmarks.length === 0) {
+                    showToast("⭐ Таңдаулы сұрақтар тізімі бос. Тест кезінде жұлдызшаны басып сақтаңыз!", "info");
+                    return;
+                }
+                const list = RAW_QUESTIONS.filter(q => appState.bookmarks.includes(q.id));
+                initQuizSession('bookmarks', null, `Таңдаулы сұрақтар (${list.length} сұрақ)`, list);
+            }
+        }
+
+        function initQuizSession(type, blockId, title, rawList) {
+            clearInterval(activeQuiz.timerInterval);
+
+            activeQuiz = {
+                type,
+                blockId,
+                title,
+                questions: prepareQuizQuestions(rawList),
+                currentIndex: 0,
+                streak: 0,
+                hintsLeft: 3,
+                startTime: Date.now(),
+                timerInterval: null,
+                secondsRemaining: 30 * 60 // 30 минут
+            };
+
+            document.getElementById('quiz-title-label').textContent = title;
+            document.getElementById('count-5050').textContent = activeQuiz.hintsLeft;
+            document.getElementById('btn-5050').disabled = false;
+            document.getElementById('streak-badge').classList.add('hidden');
+
+            // Емтихан режимінде таймерді қосу
+            const timerBadge = document.getElementById('timer-badge');
+            if (appState.quizMode === 'exam') {
+                timerBadge.classList.remove('hidden');
+                timerBadge.classList.add('flex');
+                updateTimerDisplay();
+                activeQuiz.timerInterval = setInterval(() => {
+                    activeQuiz.secondsRemaining--;
+                    updateTimerDisplay();
+                    if (activeQuiz.secondsRemaining <= 0) {
+                        clearInterval(activeQuiz.timerInterval);
+                        showToast("⏰ Уақыт аяқталды!", "error");
+                        finishQuiz();
+                    }
+                }, 1000);
+            } else {
+                timerBadge.classList.add('hidden');
+                timerBadge.classList.remove('flex');
+            }
+
+            switchView('view-quiz');
+            renderCurrentQuestion();
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(activeQuiz.secondsRemaining / 60);
+            const secs = activeQuiz.secondsRemaining % 60;
+            document.getElementById('timer-display').textContent =
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        // ==========================================
+        // 7. СҰРАҚТЫ КӨРСЕТУ ЖӘНЕ ЖАУАП БЕРУ
+        // ==========================================
+        function renderCurrentQuestion() {
+            const qObj = activeQuiz.questions[activeQuiz.currentIndex];
+            const total = activeQuiz.questions.length;
+            const idx = activeQuiz.currentIndex;
+
+            // Прогресс
+            document.getElementById('quiz-progress-text').textContent = `${idx + 1} / ${total}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((idx + 1) / total) * 100}%`;
+
+            // Сұрақ мәтіні
+            document.getElementById('question-original-id').textContent = `Базадағы №${qObj.id}`;
+            document.getElementById('question-text').textContent = qObj.q;
+
+            // Таңдаулы белгісі
+            const isBookmarked = appState.bookmarks.includes(qObj.id);
+            const bBtn = document.getElementById('bookmark-btn');
+            const bIcon = document.getElementById('bookmark-icon');
+            if (isBookmarked) {
+                bBtn.classList.add('text-amber-500', 'bg-amber-100', 'dark:bg-amber-950');
+                bBtn.classList.remove('text-slate-400');
+                bIcon.setAttribute('fill', 'currentColor');
+            } else {
+                bBtn.classList.remove('text-amber-500', 'bg-amber-100', 'dark:bg-amber-950');
+                bBtn.classList.add('text-slate-400');
+                bIcon.setAttribute('fill', 'none');
+            }
+
+            // Нұсқаларды салу
+            const optsContainer = document.getElementById('options-container');
+            optsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            const isAnswered = qObj.userAnswerIdx !== null;
+
+            qObj.shuffledOpts.forEach((opt, optIdx) => {
+                const isHidden = qObj.hiddenIndices.includes(optIdx);
+                const btn = document.createElement('button');
+                btn.disabled = isHidden || (appState.quizMode === 'practice' && isAnswered);
+
+                let baseClasses = "w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center gap-3.5 font-medium text-sm sm:text-base ";
+
+                if (isHidden) {
+                    baseClasses += "opacity-25 border-slate-200 dark:border-slate-800 cursor-not-allowed line-through";
+                } else if (appState.quizMode === 'practice' && isAnswered) {
+                    if (opt.isCorrect) {
+                        baseClasses += "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 shadow-sm";
+                    } else if (qObj.userAnswerIdx === optIdx && !opt.isCorrect) {
+                        baseClasses += "border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200";
+                    } else {
+                        baseClasses += "border-slate-200/70 dark:border-slate-800 opacity-60";
+                    }
+                } else if (appState.quizMode === 'exam' && qObj.userAnswerIdx === optIdx) {
+                    baseClasses += "border-indigo-600 bg-indigo-50 dark:bg-indigo-950/70 text-indigo-900 dark:text-indigo-200 shadow-sm";
+                } else {
+                    baseClasses += "border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-slate-50 dark:hover:bg-slate-800/60 active:scale-[0.99]";
+                }
+
+                btn.className = baseClasses;
+                btn.onclick = () => selectOption(optIdx);
+
+                let badgeStyle = "w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 ";
+                if (appState.quizMode === 'practice' && isAnswered && opt.isCorrect) {
+                    badgeStyle += "bg-emerald-500 text-white";
+                } else if (appState.quizMode === 'practice' && isAnswered && qObj.userAnswerIdx === optIdx) {
+                    badgeStyle += "bg-rose-500 text-white";
+                } else if (appState.quizMode === 'exam' && qObj.userAnswerIdx === optIdx) {
+                    badgeStyle += "bg-indigo-600 text-white";
+                } else {
+                    badgeStyle += "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300";
+                }
+
+                btn.innerHTML = `
+                    <span class="${badgeStyle}">${letters[optIdx] || optIdx + 1}</span>
+                    <span class="flex-1">${opt.text}</span>
+                    ${(appState.quizMode === 'practice' && isAnswered && opt.isCorrect) ? '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i>' : ''}
+                    ${(appState.quizMode === 'practice' && isAnswered && qObj.userAnswerIdx === optIdx && !opt.isCorrect) ? '<i data-lucide="x-circle" class="w-5 h-5 text-rose-600 shrink-0"></i>' : ''}
+                `;
+                optsContainer.appendChild(btn);
+            });
+
+            // Батырмалар күйі
+            document.getElementById('prev-q-btn').disabled = idx === 0;
+            const nextText = document.getElementById('next-q-text');
+            nextText.textContent = (idx === total - 1) ? "Аяқтау" : "Келесі";
+
+            // 50/50 батырмасы
+            document.getElementById('btn-5050').disabled =
+                activeQuiz.hintsLeft <= 0 ||
+                qObj.hiddenIndices.length > 0 ||
+                (appState.quizMode === 'practice' && isAnswered);
+
+            renderQuestionDots();
+            lucide.createIcons();
+        }
+
+        function selectOption(optIdx) {
+            const qObj = activeQuiz.questions[activeQuiz.currentIndex];
+            if (appState.quizMode === 'practice' && qObj.userAnswerIdx !== null) return;
+
+            qObj.userAnswerIdx = optIdx;
+            const chosenOpt = qObj.shuffledOpts[optIdx];
+
+            if (appState.quizMode === 'practice') {
+                if (chosenOpt.isCorrect) {
+                    playSound('correct');
+                    activeQuiz.streak++;
+                    // Қателер тізімінен өшіру (егер дұрыс тапса)
+                    appState.mistakes = appState.mistakes.filter(id => id !== qObj.id);
+                } else {
+                    playSound('wrong');
+                    activeQuiz.streak = 0;
+                    // Қателер тізіміне қосу
+                    if (!appState.mistakes.includes(qObj.id)) {
+                        appState.mistakes.push(qObj.id);
+                    }
+                }
+                saveState();
+                updateStreakBadge();
+            } else {
+                // Емтихан режимінде жай ғана дыбыс
+                playSound('correct');
+            }
+
+            renderCurrentQuestion();
+        }
+
+        function updateStreakBadge() {
+            const badge = document.getElementById('streak-badge');
+            const countEl = document.getElementById('streak-count');
+            if (activeQuiz.streak >= 2) {
+                badge.classList.remove('hidden');
+                badge.classList.add('flex');
+                countEl.textContent = activeQuiz.streak;
+            } else {
+                badge.classList.add('hidden');
+                badge.classList.remove('flex');
+            }
+        }
+
+        // 50/50 Көмек функциясы
+        function useFiftyFifty() {
+            const qObj = activeQuiz.questions[activeQuiz.currentIndex];
+            if (activeQuiz.hintsLeft <= 0 || qObj.hiddenIndices.length > 0) return;
+
+            const wrongIndices = qObj.shuffledOpts
+                .map((o, idx) => (!o.isCorrect ? idx : -1))
+                .filter(idx => idx !== -1);
+
+            const toHide = shuffleArray(wrongIndices).slice(0, 2);
+            qObj.hiddenIndices = toHide;
+            activeQuiz.hintsLeft--;
+            document.getElementById('count-5050').textContent = activeQuiz.hintsLeft;
+
+            renderCurrentQuestion();
+            showToast("✨ 50/50 көмегі қолданылды! 2 қате нұсқа алынды.");
+        }
+
+        function toggleCurrentBookmark() {
+            const qObj = activeQuiz.questions[activeQuiz.currentIndex];
+            const idx = appState.bookmarks.indexOf(qObj.id);
+            if (idx === -1) {
+                appState.bookmarks.push(qObj.id);
+                showToast("⭐ Сұрақ таңдаулыларға сақталды");
+            } else {
+                appState.bookmarks.splice(idx, 1);
+                showToast("Таңдаулылардан алынды");
+            }
+            saveState();
+            renderCurrentQuestion();
+        }
+
+        function prevQuestion() {
+            if (activeQuiz.currentIndex > 0) {
+                activeQuiz.currentIndex--;
+                renderCurrentQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (activeQuiz.currentIndex < activeQuiz.questions.length - 1) {
+                activeQuiz.currentIndex++;
+                renderCurrentQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function renderQuestionDots() {
+            const container = document.getElementById('question-dots');
+            container.innerHTML = '';
+
+            activeQuiz.questions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.textContent = idx + 1;
+
+                let cls = "w-7 h-7 rounded-lg text-[11px] font-bold transition ";
+                if (idx === activeQuiz.currentIndex) {
+                    cls += "ring-2 ring-indigo-500 ring-offset-1 dark:ring-offset-slate-900 ";
+                }
+
+                if (q.userAnswerIdx !== null) {
+                    if (appState.quizMode === 'practice') {
+                        const isOk = q.shuffledOpts[q.userAnswerIdx].isCorrect;
+                        cls += isOk
+                            ? "bg-emerald-500 text-white"
+                            : "bg-rose-500 text-white";
+                    } else {
+                        cls += "bg-indigo-600 text-white";
+                    }
+                } else {
+                    cls += "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700";
+                }
+
+                btn.className = cls;
+                btn.onclick = () => {
+                    activeQuiz.currentIndex = idx;
+                    renderCurrentQuestion();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        // ==========================================
+        // 8. ТЕСТТІ АЯҚТАУ ЖӘНЕ НӘТИЖЕ ЭКРАНЫ
+        // ==========================================
+        function finishQuiz() {
+            clearInterval(activeQuiz.timerInterval);
+            playSound('finish');
+
+            let correctCount = 0;
+            activeQuiz.questions.forEach(q => {
+                if (q.userAnswerIdx !== null && q.shuffledOpts[q.userAnswerIdx].isCorrect) {
+                    correctCount++;
+                } else {
+                    // Емтихан режиміндегі қателерді де сақтау
+                    if (!appState.mistakes.includes(q.id)) {
+                        appState.mistakes.push(q.id);
+                    }
+                }
+                // Емтихан режимінде дұрыс тапса қателерден өшіру
+                if (q.userAnswerIdx !== null && q.shuffledOpts[q.userAnswerIdx].isCorrect) {
+                    appState.mistakes = appState.mistakes.filter(id => id !== q.id);
+                }
+            });
+
+            const total = activeQuiz.questions.length;
+            const percent = Math.round((correctCount / total) * 100);
+
+            // Егер негізгі блок болса, ең үздік нәтижені жаңарту
+            if (activeQuiz.type === 'block' && activeQuiz.blockId) {
+                const prevBest = (appState.blockStats[activeQuiz.blockId]?.bestScore) || 0;
+                if (correctCount > prevBest) {
+                    appState.blockStats[activeQuiz.blockId] = { bestScore: correctCount, total };
+                }
+            }
+            saveState();
+
+            // Уақытты есептеу
+            const elapsedSec = Math.floor((Date.now() - activeQuiz.startTime) / 1000);
+            const mins = Math.floor(elapsedSec / 60);
+            const secs = elapsedSec % 60;
+            const timeStr = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+            // Баға есептеу
+            let grade = 'F';
+            let icon = '📚';
+            let title = 'Тағы дайындалу керек!';
+            if (percent >= 90) { grade = 'A'; icon = '🏆'; title = 'Керемет нәтиже!'; }
+            else if (percent >= 75) { grade = 'B'; icon = '🎉'; title = 'Жақсы көрсеткіш!'; }
+            else if (percent >= 50) { grade = 'C'; icon = '👍'; title = 'Жаман емес!'; }
+
+            document.getElementById('result-badge-icon').textContent = icon;
+            document.getElementById('result-title').textContent = title;
+            document.getElementById('result-subtitle').textContent = `${activeQuiz.title} бойынша қорытынды`;
+            document.getElementById('res-score').textContent = `${correctCount} / ${total}`;
+            document.getElementById('res-percent').textContent = `${percent}%`;
+            document.getElementById('res-grade').textContent = grade;
+            document.getElementById('res-time').textContent = timeStr;
+
+            const mistakesBtn = document.getElementById('res-mistakes-btn');
+            if (appState.mistakes.length > 0) {
+                mistakesBtn.classList.remove('hidden');
+            } else {
+                mistakesBtn.classList.add('hidden');
+            }
+
+            // Конфетти (75%+ болса)
+            if (percent >= 75 && typeof confetti === 'function') {
+                confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+            }
+
+            renderReviewList('all');
+            switchView('view-results');
+        }
+
+        function renderReviewList(filter) {
+            const listEl = document.getElementById('review-list');
+            listEl.innerHTML = '';
+
+            activeQuiz.questions.forEach((q, idx) => {
+                const isCorrect = q.userAnswerIdx !== null && q.shuffledOpts[q.userAnswerIdx].isCorrect;
+                if (filter === 'wrong' && isCorrect) return;
+
+                const correctOpt = q.shuffledOpts.find(o => o.isCorrect);
+                const userOpt = q.userAnswerIdx !== null ? q.shuffledOpts[q.userAnswerIdx] : null;
+
+                const item = document.createElement('div');
+                item.className = `p-4 rounded-2xl border ${isCorrect ? 'border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/40 dark:bg-emerald-950/20' : 'border-rose-200 dark:border-rose-900/60 bg-rose-50/40 dark:bg-rose-950/20'}`;
+                item.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold ${isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
+                            #${idx + 1} (Базада №${q.id}) • ${isCorrect ? 'Дұрыс' : 'Қате'}
+                        </span>
+                    </div>
+                    <p class="text-sm font-bold mb-2">${q.q}</p>
+                    <div class="text-xs space-y-1">
+                        ${!isCorrect ? `<p class="text-rose-600 dark:text-rose-400"><strong>Сіздің жауабыңыз:</strong> ${userOpt ? userOpt.text : 'Жауап берілмеді'}</p>` : ''}
+                        <p class="text-emerald-700 dark:text-emerald-400"><strong>Дұрыс жауап:</strong> ${correctOpt.text}</p>
+                    </div>
+                `;
+                listEl.appendChild(item);
+            });
+        }
+
+        function filterReview(type) {
+            renderReviewList(type);
+        }
+
+        function retryCurrentQuiz() {
+            if (activeQuiz.type === 'block') startBlockQuiz(activeQuiz.blockId);
+            else startSpecialQuiz(activeQuiz.type);
+        }
+
+        // ==========================================
+        // 9. ШПАРГАЛКА / АНЫҚТАМАЛЫҚ
+        // ==========================================
+        function openReferenceView() {
+            document.getElementById('ref-search-input').value = '';
+            document.getElementById('ref-block-filter').value = 'all';
+            renderReferenceList();
+            switchView('view-reference');
+        }
+
+        function renderReferenceList() {
+            const query = document.getElementById('ref-search-input').value.toLowerCase().trim();
+            const blockFilter = document.getElementById('ref-block-filter').value;
+            const container = document.getElementById('reference-list');
+            container.innerHTML = '';
+
+            let filtered = RAW_QUESTIONS;
+
+            if (blockFilter !== 'all') {
+                const b = BLOCKS_CONFIG.find(x => x.id === Number(blockFilter));
+                if (b) filtered = filtered.slice(b.start, b.end);
+            }
+
+            if (query) {
+                filtered = filtered.filter(item =>
+                    item.q.toLowerCase().includes(query) ||
+                    item.opts[0].toLowerCase().includes(query) ||
+                    String(item.id) === query
+                );
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 text-sm">Сұраныс бойынша ештеңе табылмады</div>`;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 space-y-2";
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">№${item.id}</span>
+                    </div>
+                    <p class="text-sm font-bold leading-snug">${item.q}</p>
+                    <div class="pt-1 flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                        <i data-lucide="check-circle" class="w-4 h-4 shrink-0"></i>
+                        <span>${item.opts[0]}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 10. МОДАЛЬДЫ ТЕРЕЗЕ ЖӘНЕ TOAST ХАБАРЛАМАЛАР
+        // ==========================================
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = "pointer-events-auto px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold shadow-xl border border-slate-700 dark:border-slate-200 transform transition-all duration-300 translate-y-2 opacity-0";
+            toast.textContent = msg;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function openModal(title, message, onConfirm) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            const confirmBtn = document.getElementById('modal-confirm-btn');
+            confirmBtn.onclick = () => {
+                closeModal();
+                onConfirm();
+            };
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmExitQuiz() {
+            openModal(
+                "Тесттен шығу",
+                "Тестті аяқтамай басты бетке қайтқыңыз келе ме? Ағымдағы прогресс сақталмайды.",
+                () => goHome()
+            );
+        }
+
+        function resetProgressConfirm() {
+            openModal(
+                "Статистиканы нөлдеу",
+                "Барлық бөлімдердегі ұпайлар, таңдаулылар және қателер тарихы өшіріледі. Жалғастырасыз ба?",
+                () => {
+                    appState.blockStats = {};
+                    appState.bookmarks = [];
+                    appState.mistakes = [];
+                    saveState();
+                    renderDashboard();
+                    showToast("🗑️ Статистика толығымен тазартылды");
+                }
+            );
+        }
+
+        // Бастапқы іске қосу
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            renderDashboard();
+        });
+    </script>
+</body>
+</html>
